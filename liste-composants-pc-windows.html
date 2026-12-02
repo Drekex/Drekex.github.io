@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Comment voir les composants de son PC (Windows 10 et 11) | Raymond PC</title>
-  <meta name="description" content="Comment voir les composants de son PC sans rien installer : processeur, carte mère, RAM, carte graphique et disques avec msinfo32. Tutoriel en images." />
+  <title>Comment voir les composants de son PC : 4 méthodes (Windows 10 et 11) | Raymond PC</title>
+  <meta name="description" content="Comment voir les composants de son PC sans rien installer : msinfo32, Gestionnaire des tâches et dxdiag. Processeur, carte mère, RAM, carte graphique et disques." />
   <meta name="theme-color" content="#0a0b0d" />
   <meta name="robots" content="index,follow,max-image-preview:large" />
   <link rel="canonical" href="https://raymondpc.ca/liste-composants-pc-windows.html" />
@@ -15,7 +15,7 @@
   <link rel="icon" type="image/png" sizes="180x180" href="/assets/favicon-180x180.png">
   <link rel="icon" type="image/png" sizes="512x512" href="/assets/favicon-512x512.png">
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/favicon-180x180.png">
-  <meta property="og:title" content="Comment voir les composants de son PC (Windows 10 et 11) | Raymond PC" />
+  <meta property="og:title" content="Comment voir les composants de son PC : 4 méthodes (Windows 10 et 11) | Raymond PC" />
   <meta property="og:description" content="Voir la liste complète des composants de votre PC en quelques minutes avec msinfo32, sans rien installer. Tutoriel en images pour Windows 10 et 11." />
   <meta property="og:type" content="article" />
   <meta property="og:locale" content="fr_CA" />
@@ -53,7 +53,7 @@
       "mainEntityOfPage": "https://raymondpc.ca/liste-composants-pc-windows.html",
       "inLanguage": "fr-CA",
       "datePublished": "2026-09-16",
-      "dateModified": "2026-11-04"
+      "dateModified": "2026-12-02"
     },
     {
       "@type": "BreadcrumbList",
@@ -81,6 +81,14 @@
     {
       "@type": "FAQPage",
       "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Quel est le raccourci pour voir les composants de son PC?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Appuyez sur Windows + R, écrivez msinfo32 et faites Entrée : Informations système liste le processeur, la carte mère, la mémoire, la carte graphique et les disques. Ctrl + Maj + Échap ouvre aussi le Gestionnaire des tâches, dont l'onglet Performance affiche le processeur, la mémoire, les disques et la carte graphique."
+          }
+        },
         {
           "@type": "Question",
           "name": "Mon clavier n'a pas de touche Impr. écran, comment faire la capture?",
@@ -174,10 +182,11 @@
             <a class="btn btn-primary" href="#ouvrir">Commencer le tutoriel</a>
             <a class="btn btn-secondary" href="#envoyer">Où envoyer les captures</a>
           </div>
-          <p class="note"><strong>La réponse courte&nbsp;:</strong> appuyez sur Windows + R, écrivez <strong>msinfo32</strong> et faites Entrée. Le Résumé système affiche le processeur, la carte mère et la mémoire. La carte graphique se trouve sous Composants, Affichage, et les disques sous Composants, Stockage, Disques. Les étapes plus bas montrent chaque écran.</p>
+          <p class="note"><strong>La réponse courte&nbsp;:</strong> appuyez sur Windows + R, écrivez <strong>msinfo32</strong> et faites Entrée. Le Résumé système affiche le processeur, la carte mère et la mémoire. La carte graphique se trouve sous Composants, Affichage, et les disques sous Composants, Stockage, Disques. Les étapes plus bas montrent chaque écran, et <a href="#autres-methodes">trois autres méthodes rapides</a> suivent le tutoriel.</p>
           <p class="note micro">Plus simple&nbsp;: l'application gratuite <a href="/raymond-scan.html">Raymond Scan</a> produit la même liste en un clic, sans captures d'écran. Ce tutoriel reste la méthode sans rien installer.</p>
           <div class="article-meta">
             <span>Publié le 16 septembre 2026</span>
+            <span>Mis à jour le 2 décembre 2026</span>
             <span>Windows 11 et Windows 10</span>
             <span>Environ 3 minutes</span>
           </div>
@@ -352,8 +361,54 @@
       </div>
     </section>
 
+    <!-- ===================== AUTRES METHODES ===================== -->
+    <section class="section" id="autres-methodes">
+      <div class="container">
+        <div class="section-head">
+          <h2>Trois autres façons de voir les composants de son PC</h2>
+          <p class="muted">Informations système reste le plus complet, mais ces outils de Windows donnent aussi une bonne partie de la réponse, parfois plus vite.</p>
+        </div>
+
+        <div class="grid-3 feature-grid">
+          <article class="card">
+            <h3>Gestionnaire des tâches</h3>
+            <p>Appuyez sur <strong>Ctrl + Maj + Échap</strong>, puis ouvrez l'onglet <strong>Performance</strong>. Vous y voyez le processeur, la mémoire avec sa vitesse et le nombre d'emplacements utilisés, chaque disque et la carte graphique. La carte mère n'y apparaît pas.</p>
+          </article>
+          <article class="card">
+            <h3>Outil de diagnostic DirectX</h3>
+            <p>Appuyez sur <strong>Windows + R</strong>, écrivez <strong>dxdiag</strong> et faites Entrée. L'onglet Système affiche le processeur, la mémoire et le modèle de l'ordinateur, et l'onglet Affichage donne la carte graphique avec sa mémoire vidéo. Les disques n'y sont pas.</p>
+          </article>
+          <article class="card">
+            <h3>Paramètres de Windows</h3>
+            <p>Ouvrez <strong>Paramètres</strong>, puis <strong>Système</strong> et <strong>Informations système</strong> (À propos sous Windows 10). C'est le plus rapide pour connaître le processeur et la quantité de mémoire installée, mais pas pour le reste.</p>
+          </article>
+        </div>
+
+        <article class="card">
+          <div class="table-wrap">
+            <table class="spec-table">
+              <caption class="sr-only">Ce que chaque outil de Windows affiche</caption>
+              <thead>
+                <tr><th scope="col">Composant</th><th scope="col">msinfo32</th><th scope="col">Gestionnaire des tâches</th><th scope="col">dxdiag</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">Processeur</th><td>Oui</td><td>Oui</td><td>Oui</td></tr>
+                <tr><th scope="row">Carte mère</th><td>Oui</td><td>Non</td><td>Parfois, via le modèle de l'ordinateur</td></tr>
+                <tr><th scope="row">Mémoire (RAM)</th><td>Quantité</td><td>Quantité, vitesse et emplacements</td><td>Quantité</td></tr>
+                <tr><th scope="row">Carte graphique</th><td>Oui</td><td>Oui</td><td>Oui, avec la mémoire vidéo</td></tr>
+                <tr><th scope="row">Disques</th><td>Oui</td><td>Oui</td><td>Non</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+        <div class="note">
+          <p>Pour une évaluation de <a class="link" href="/achat-pc-usage-blainville.html">rachat</a> ou une <a class="link" href="/reparation-pc-blainville.html">réparation</a>, les captures du tutoriel restent le plus utile, parce qu'Informations système montre tout au même endroit. L'application gratuite <a class="link" href="/raymond-scan.html">Raymond Scan</a> fait la même liste en un clic.</p>
+        </div>
+      </div>
+    </section>
+
     <!-- ===================== SELON LA RAISON ===================== -->
-    <section class="section">
+    <section class="section alt">
       <div class="container">
         <div class="section-head">
           <h2>Ce qui aide à ajouter selon la raison</h2>
@@ -393,7 +448,7 @@
     </section>
 
     <!-- ===================== FAQ ===================== -->
-    <section class="section alt">
+    <section class="section">
       <div class="container">
         <div class="section-head">
           <h2>Si quelque chose bloque</h2>
@@ -402,6 +457,11 @@
 
         <div class="faq">
           <details class="card" open>
+            <summary>Quel est le raccourci pour voir les composants de son PC?</summary>
+            <p class="muted">Appuyez sur <strong>Windows + R</strong>, écrivez <strong>msinfo32</strong> et faites Entrée&nbsp;: Informations système liste le processeur, la carte mère, la mémoire, la carte graphique et les disques. <strong>Ctrl + Maj + Échap</strong> ouvre aussi le Gestionnaire des tâches, dont l'onglet Performance affiche le processeur, la mémoire, les disques et la carte graphique.</p>
+          </details>
+
+          <details class="card">
             <summary>Mon clavier n'a pas de touche Impr. écran</summary>
             <p class="muted">Sur plusieurs portables, il faut appuyer sur Fn en plus de Windows et Impr. écran. Sinon, <strong>Windows + Maj + S</strong> ouvre l'Outil Capture&nbsp;: sélectionnez la fenêtre, et sous Windows 11 l'image est aussi enregistrée automatiquement dans Images, Captures d'écran. Une photo de l'écran prise avec votre téléphone dépanne aussi, tant que le texte est lisible.</p>
           </details>
@@ -429,7 +489,7 @@
       </div>
     </section>
 
-    <section class="section">
+    <section class="section alt">
       <div class="container">
         <div class="section-head">
           <h2>Captures prêtes?</h2>
