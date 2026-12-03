@@ -678,7 +678,7 @@
       "warranty": "",
       "status": "available",
       "local_only": true,
-      "price": 899,
+      "price": 829,
       "promo": {
         "active": false,
         "price": null,
@@ -794,7 +794,7 @@
         "notes": "PC monté : ramassage ou livraison en personne seulement."
       },
       "date_added": "2026-11-22",
-      "updated": "2026-11-22"
+      "updated": "2026-12-02"
     }
   ]
 }
