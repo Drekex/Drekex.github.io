@@ -74,9 +74,21 @@
   const RETURN_DAYS = 30;
   const USED_WARRANTY_DAYS = 90;
   const isUsed = (p) => p.condition !== "new";
+  // PC en consignation : il appartient encore au vendeur, je le teste et le vends
+  // pour lui. Garantie Raymond PC de 30 jours (pas 90), pièces et main-d'œuvre.
+  // Champs dans products.json : « consignment »: true, et « consignment_builder »
+  // (facultatif) pour afficher « Monté par X, testé par Raymond PC ».
+  const CONSIGN_WARRANTY_DAYS = 30;
+  const CONSIGN_PAGE = "/consignation-pc-blainville.html#acheteurs";
+  const isConsigned = (p) => p.consignment === true;
+  const consignLabel = (p) => {
+    const builder = String(p.consignment_builder || "").trim();
+    return builder ? `Monté par ${builder}, testé par Raymond PC` : "PC en consignation, testé par Raymond PC";
+  };
   const hasLegalPcWarranty = (p) => p.category === "pc" && p.condition === "new";
   const makerWarranty = (p) => String(p.warranty || "").trim();
   function warrantyShort(p) {
+    if (isConsigned(p)) return `${CONSIGN_WARRANTY_DAYS} jours (Raymond PC, consignation)`;
     if (isUsed(p)) return `${USED_WARRANTY_DAYS} jours (Raymond PC)` + (makerWarranty(p) ? ` + fabricant : ${makerWarranty(p)}` : "");
     return makerWarranty(p) ? `Fabricant : ${makerWarranty(p)}` : "Garantie du fabricant";
   }
@@ -88,7 +100,11 @@
       `<strong>Défectueux dans les ${RETURN_DAYS} jours?</strong> Je vous rembourse, ou je remplace l'article si j'en ai un identique.
         Je m'occupe moi-même de la garantie du fabricant.`
     ];
-    if (isUsed(p)) {
+    if (isConsigned(p)) {
+      lines.push(`<strong>PC en consignation : garantie Raymond PC de ${CONSIGN_WARRANTY_DAYS} jours, pièces et main-d'œuvre.</strong>
+        Ce PC appartient encore à son propriétaire, mais je l'ai testé et je le vends pour lui. En cas de problème, vous faites affaire avec moi.
+        <a href="${CONSIGN_PAGE}">Comment les PC en consignation sont testés</a>.`);
+    } else if (isUsed(p)) {
       lines.push(`<strong>Garantie Raymond PC de ${USED_WARRANTY_DAYS} jours.</strong> Cet article usagé a été testé ici. S'il cesse de fonctionner
         normalement dans les ${USED_WARRANTY_DAYS} jours suivant la réception, je le répare, le remplace ou vous rembourse.`
         + (makerWarranty(p) ? ` Garantie du fabricant : ${esc(makerWarranty(p))}.` : ""));
@@ -172,7 +188,7 @@
         ${st ? `<div class="status-ribbon">${st}</div>` : ""}
       </div>
       <div class="product-body">
-        <div class="product-cat">${esc(CAT_LABEL[p.category] || "")}${isLocalOnly(p) ? " · Ramassage ou livraison en personne" : ""}</div>
+        <div class="product-cat">${esc(CAT_LABEL[p.category] || "")}${isConsigned(p) ? " · Consignation" : ""}${isLocalOnly(p) ? " · Ramassage ou livraison en personne" : ""}</div>
         <h3 class="product-name">${esc(p.name)}</h3>
         ${promo && p.promo.label ? `<p class="product-promo">${esc(p.promo.label)}</p>` : ""}
         ${summary ? `<p class="product-summary">${esc(summary)}</p>` : ""}
@@ -488,6 +504,12 @@
               <li><span class="k muted">Référence</span><span class="v">${esc(p.id)}</span></li>
             </ul>
           </div>
+
+          ${isConsigned(p) ? `<div class="note" style="margin-top:0">
+            <strong>${esc(consignLabel(p))}.</strong>
+            Testé sur banc, disques effacés, Windows réinstallé et garanti ${CONSIGN_WARRANTY_DAYS} jours par Raymond PC.
+            <a href="${CONSIGN_PAGE}">En savoir plus</a>
+          </div>` : ""}
 
           ${promo ? `<div class="promo-box">
             <strong>${esc(p.promo.label || "Promotion")}</strong>
@@ -1040,6 +1062,7 @@
         ...(promoActive(p) ? [`Promo : ${p.promo.label || "oui"}${p.promo.details ? " : " + p.promo.details : ""}`] : []),
         `Retour : ${RETURN_DAYS} jours après la réception`,
         `Garantie : ${warrantyShort(p)}`,
+        ...(isConsigned(p) ? [`Consignation : ${consignLabel(p)}`] : []),
         ...(hasLegalPcWarranty(p) ? ["Garantie légale de bon fonctionnement : 3 ans"] : []),
         `Lien : ${SITE_URL}${productUrl(p)}`,
         "",
