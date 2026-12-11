@@ -630,6 +630,17 @@ a.arrow-link:hover .arrow,
 .tuto-shot figcaption{ margin-top:8px; color:var(--muted); font-size:.88rem; }
 .tuto-part > .micro, .tuto-part > .note{ margin-top:18px; }
 
+/* ===================== Photos des guides ===================== */
+/* Photo combinee sur ordinateur; deux photos empilees sur telephone. */
+.guide-photo{ margin:20px 0 0; max-width:900px; }
+.guide-photo img{
+  display:block; width:100%; height:auto; border-radius: var(--radius-sm);
+  border:1px solid var(--line-strong);
+}
+.guide-photo .mobile-only{ margin-top:12px; }
+.guide-photo figcaption{ margin-top:8px; color:var(--muted); font-size:.88rem; }
+@media (min-width:761px){ .guide-photo .mobile-only{ display:none; } }
+
 /* ===================== Avis ===================== */
 .rating-summary{
   display:grid; grid-template-columns: 220px 1fr; gap:36px; align-items:center;
