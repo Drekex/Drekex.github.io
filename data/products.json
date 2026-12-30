@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-21",
+  "updated": "2026-12-24",
   "boxes": [
     {
       "name": "Petite boîte",
@@ -249,7 +249,7 @@
       "condition": "like_new",
       "condition_note": "Presque neuf : 4 heures de fonctionnement, 3 démarrages et santé à 100 % selon CrystalDiskInfo, aucune erreur. Les 2 To écrits viennent du test H2testw, qui remplit le disque au complet pour vérifier chaque cellule. Mesuré à 3565 Mo/s en lecture et 3050 Mo/s en écriture avec CrystalDiskMark (voir les photos).",
       "warranty": "",
-      "status": "available",
+      "status": "sold",
       "local_only": false,
       "price": 271,
       "promo": {
@@ -338,7 +338,7 @@
         "notes": ""
       },
       "date_added": "2026-09-24",
-      "updated": "2026-12-02"
+      "updated": "2026-12-24"
     },
     {
       "id": "amd-ryzen-7-7700",
