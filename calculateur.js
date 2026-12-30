@@ -254,8 +254,17 @@
       options.forEach((el) => { el.checked = false; });
       rafraichir();
     }
-    // L'estimation suit le client jusqu'au formulaire de l'accueil (script.js).
-    if (e.target.closest(".calc-result .btn") && resultat.lignes.length) {
+  });
+
+  // L'estimation suit le client jusqu'au formulaire de l'accueil (script.js),
+  // peu importe le bouton de soumission utilisé sur la page.
+  document.addEventListener("click", (e) => {
+    if (!e.target.closest('a[href="/#contact"]')) return;
+    try {
+      if (!resultat.lignes.length) {
+        sessionStorage.removeItem("rpc-estimation");
+        return;
+      }
       const texte = [
         "Estimation du calculateur :",
         ...resultat.lignes.map((l) => `- ${l.nom} : ${argent(l.prix)}`),
@@ -264,13 +273,11 @@
         ""
       ].join("\n").replace(/\u00a0/g, " ");
       const vhs = resultat.nbVhs && (!resultat.nbDisques || principal === "vhs");
-      try {
-        sessionStorage.setItem("rpc-estimation", JSON.stringify({
-          service: vhs ? "Numérisation de cassettes VHS" : "Sauvegarde / création de disques",
-          message: texte
-        }));
-      } catch (err) { /* stockage bloqué : le formulaire reste vide */ }
-    }
+      sessionStorage.setItem("rpc-estimation", JSON.stringify({
+        service: vhs ? "Numérisation de cassettes VHS" : "Sauvegarde / création de disques",
+        message: texte
+      }));
+    } catch (err) { /* stockage bloqué : le formulaire reste vide */ }
   });
 
   rafraichir();
