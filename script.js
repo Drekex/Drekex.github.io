@@ -236,6 +236,16 @@
       }
     });
 
+    // Estimation préparée dans le calculateur VHS / disques (calculateur.js)
+    try {
+      const estimation = JSON.parse(sessionStorage.getItem("rpc-estimation") || "null");
+      sessionStorage.removeItem("rpc-estimation");
+      if (estimation && !form.elements.message.value) {
+        form.elements.service.value = estimation.service;
+        form.elements.message.value = estimation.message;
+      }
+    } catch (err) { /* stockage bloqué : formulaire vide, comme d'habitude */ }
+
     // Mêmes champs, envoyés par WhatsApp ou SMS
     form.querySelectorAll("[data-lead-mode]").forEach((btn) => {
       btn.addEventListener("click", () => {
